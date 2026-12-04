@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — which pre-token protocol is worth farming next</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Token Radar</h1>
+    <p class="sub">Every protocol that <strong>records no token yet</strong>, ranked by what its launch would be worth — and how to farm it.</p>
+  </div>
+  <div class="snap" id="snap"></div>
+</header>
+
+<section class="stats" id="stats"></section>
+
+<section class="model">
+  <h2>How the value is worked out</h2>
+  <p id="model-note"></p>
+  <p class="fine">“Records no token” means DefiLlama's record for the protocol carries no token — it is not proof the protocol has none. The implied value is this radar's own claim about what a launch would be worth if the protocol's record stayed as it is. It does not predict whether or when a token is issued. Amounts in the farm plans are bands to start from, not advice.</p>
+</section>
+
+<section class="controls" aria-label="Filter the board">
+  <label>Search <input id="q" type="search" placeholder="name or slug…" autocomplete="off"></label>
+  <label>Category <select id="cat"><option value="">All categories</option></select></label>
+  <label>Chain <select id="chain"><option value="">All chains</option></select></label>
+  <label>Min TVL <select id="mintvl">
+    <option value="0" selected>Any TVL</option>
+    <option value="5000000">$5M+</option>
+    <option value="50000000">$50M+ (watchlist floor)</option>
+    <option value="250000000">$250M+</option>
+    <option value="1000000000">$1B+</option>
+  </select></label>
+  <label class="check"><input id="watchonly" type="checkbox"> Watchlist only</label>
+  <label>Sort <select id="sort">
+    <option value="implied">Implied value ↓</option>
+    <option value="tvl">TVL ↓</option>
+    <option value="growth">7-day growth ↓</option>
+    <option value="age">Longest without a token ↓</option>
+    <option value="name">Name A–Z</option>
+  </select></label>
+  <button id="reset" type="button">Reset</button>
+</section>
+
+<p class="count" id="count"></p>
+
+<section class="detail" id="detail" hidden></section>
+
+<main>
+  <table id="board">
+    <thead><tr>
+      <th data-sort="rank">#</th><th data-sort="name">Protocol</th><th data-sort="category">Category</th>
+      <th data-sort="tvl">TVL</th><th data-sort="growth">7d</th><th data-sort="age">No token for</th>
+      <th data-sort="chains">Chains</th><th data-sort="implied">Implied value</th><th>Farm</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="empty" id="empty" hidden>No protocol matches this filter. Loosen the search or the TVL floor.</p>
+</main>
+
+<section class="live">
+  <h2>Already trading — set aside, not ranked</h2>
+  <p>These protocols already record a token, so they are not on the board. They are the comparables the model learns from: the table shows each one's market cap against its TVL.</p>
+  <table id="livetable">
+    <thead><tr><th>Protocol</th><th>Category</th><th>Market cap</th><th>TVL</th><th>MCap / TVL</th></tr></thead>
+    <tbody id="liverows"></tbody>
+  </table>
+</section>
+
+<footer>
+  <p>Token Radar · snapshot <span id="foot-asof"></span> · <span id="foot-src"></span> · built by a program that reads the sealed snapshot and nothing else. No network: every byte on this page ships with it.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
